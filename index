@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TABRIZ AI - Control Panel</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #050b14;
+            color: #00f0ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Фоновая сетка для киберпанк эффекта */
+        .grid-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .status {
+            font-size: 1rem;
+            color: #00ff88;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: blink 2s infinite;
+        }
+
+        /* Анимированный реактор Джарвиса */
+        .arc-reactor {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), inset 0 0 30px rgba(0, 240, 255, 0.4);
+            border: 2px solid #00f0ff;
+            margin: 0 auto 40px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .arc-reactor:hover {
+            transform: scale(1.05);
+        }
+
+        .core {
+            width: 100px;
+            height: 100px;
+            background-color: rgba(0, 240, 255, 0.2);
+            border: 4px solid #00f0ff;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #00f0ff, inset 0 0 15px #00f0ff;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        /* Панель с командами */
+        .commands-panel {
+            background: rgba(5, 11, 20, 0.8);
+            border: 1px solid #00f0ff;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 450px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        .commands-panel h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+            padding-bottom: 5px;
+        }
+
+        ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        li {
+            margin: 10px 0;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .keyword {
+            color: #fff;
+            font-weight: bold;
+            background: rgba(0, 240, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        /* Анимации */
+        @keyframes pulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.6;
+                box-shadow: 0 0 10px #00f0ff;
+            }
+            100% {
+                transform: scale(1.05);
+                opacity: 1;
+                box-shadow: 0 0 30px #00f0ff, inset 0 0 10px #00f0ff;
+            }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <h1>TABRIZ OS</h1>
+        <div class="status">● Tizim tayyor (Online)</div>
+
+        <div class="arc-reactor" id="reactor" onclick="activateTrigger()">
+            <div class="core"></div>
+        </div>
+
+        <div class="commands-panel">
+            <h3>Buyruqlar ro'yxati:</h3>
+            <ul>
+                <li><span>Активация номи:</span> <span class="keyword">Tabriz ...</span></li>
+                <li><span>Internetni ochish:</span> <span class="keyword">... brauzerni och</span></li>
+                <li><span>YouTube'ga kirish:</span> <span class="keyword">... youtube och</span></li>
+                <li><span>Matn muharriri:</span> <span class="keyword">... bloknotni och</span></li>
+                <li><span>Tizimni o'chirish:</span> <span class="keyword">... kompyuterni ochir</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Небольшой интерактив при клике на реактор
+        function activateTrigger() {
+            const statusText = document.querySelector('.status');
+            statusText.style.color = '#00f0ff';
+            statusText.textContent = '○ Sizni eshitaman, ser...';
+            
+            // Возврат в обычный режим через 3 секунды
+            setTimeout(() => {
+                statusText.style.color = '#00ff88';
+                statusText.textContent = '● Tizim tayyor (Online)';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
